@@ -1,0 +1,233 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Trainer auswählen",
+        "data": {
+          "address": "Gerät"
+        }
+      },
+      "confirm": {
+        "title": "Hersteller wählen",
+        "description": "{name} ({address}) einrichten. Welcher Hersteller bzw. welches Datenformat passt?",
+        "data": {
+          "profile": "Hersteller / Profil"
+        }
+      },
+      "profile": {
+        "title": "Hersteller wählen",
+        "description": "Welcher Hersteller bzw. welches Datenformat passt zu {name}?",
+        "data": {
+          "profile": "Hersteller / Profil"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Das Gerät ist bereits eingerichtet.",
+      "no_devices_found": "Kein Trainer in Bluetooth-Reichweite gefunden. Trainer einschalten, Handy-Verbindung trennen und erneut versuchen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Indoor Bike Optionen",
+        "description": "Nach dem Verbinden zählt ein Countdown herunter; erst danach beginnen Training und Aufzeichnung. 0 schaltet den Countdown aus.",
+        "data": {
+          "countdown": "Countdown vor dem Training (Sekunden)",
+          "efficiency": "Wirkungsgrad für die Kalorienrechnung (Prozent)"
+        }
+      }
+    }
+  },
+  "services": {
+    "end_training": {
+      "name": "Training beenden",
+      "description": "Beendet das laufende Training; die Zählung stoppt."
+    },
+    "create_user": {
+      "name": "Benutzer anlegen",
+      "description": "Legt ein Benutzerprofil an. Nur der Name ist Pflicht.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Benutzername (Pflicht, eindeutig)."
+        },
+        "gender": {
+          "name": "Geschlecht",
+          "description": "Optional."
+        },
+        "height_cm": {
+          "name": "Größe",
+          "description": "Körpergröße in cm (optional)."
+        },
+        "weight_kg": {
+          "name": "Gewicht",
+          "description": "Körpergewicht in kg (optional)."
+        },
+        "birth_year": {
+          "name": "Geburtsjahr",
+          "description": "Optional; das Alter wird daraus berechnet."
+        },
+        "ftp_w": {
+          "name": "Richtwert Leistung (FTP)",
+          "description": "Dauerleistung in Watt (optional); Grundlage der Leistungszonen."
+        }
+      }
+    },
+    "update_user": {
+      "name": "Benutzer ändern",
+      "description": "Ändert ein Benutzerprofil.",
+      "fields": {
+        "user": {
+          "name": "Benutzer",
+          "description": "Name oder ID des Benutzers."
+        },
+        "name": {
+          "name": "Neuer Name",
+          "description": "Optional."
+        },
+        "gender": {
+          "name": "Geschlecht",
+          "description": "Optional."
+        },
+        "height_cm": {
+          "name": "Größe",
+          "description": "Körpergröße in cm (leer = löschen)."
+        },
+        "weight_kg": {
+          "name": "Gewicht",
+          "description": "Körpergewicht in kg (leer = löschen)."
+        },
+        "birth_year": {
+          "name": "Geburtsjahr",
+          "description": "Leer = löschen."
+        },
+        "ftp_w": {
+          "name": "Richtwert Leistung (FTP)",
+          "description": "Dauerleistung in Watt (optional); Grundlage der Leistungszonen."
+        }
+      }
+    },
+    "delete_user": {
+      "name": "Benutzer löschen",
+      "description": "Löscht ein Benutzerprofil.",
+      "fields": {
+        "user": {
+          "name": "Benutzer",
+          "description": "Name oder ID des Benutzers."
+        }
+      }
+    },
+    "set_active_user": {
+      "name": "Aktiven Benutzer setzen",
+      "description": "Wählt, wer trainiert. Leer oder Gast = ohne Profil.",
+      "fields": {
+        "user": {
+          "name": "Benutzer",
+          "description": "Name oder ID; leer = Gast."
+        }
+      }
+    },
+    "list_trainings": {
+      "name": "Trainings auflisten",
+      "description": "Liefert gespeicherte Trainings, neueste zuerst.",
+      "fields": {
+        "user": {
+          "name": "Benutzer",
+          "description": "Name oder ID; leer = alle, Gast = ohne Profil."
+        },
+        "limit": {
+          "name": "Anzahl",
+          "description": "Höchstens so viele Trainings (Standard 20)."
+        }
+      }
+    },
+    "get_training": {
+      "name": "Training abrufen",
+      "description": "Liefert ein Training mit dem gespeicherten Verlauf.",
+      "fields": {
+        "id": {
+          "name": "Training",
+          "description": "ID des Trainings (z. B. 20261201-204512)."
+        }
+      }
+    },
+    "delete_training": {
+      "name": "Training löschen",
+      "description": "Löscht ein gespeichertes Training samt Verlauf.",
+      "fields": {
+        "id": {
+          "name": "Training",
+          "description": "ID des Trainings."
+        }
+      }
+    },
+    "set_goal": {
+      "name": "Ziel setzen",
+      "description": "Zeit (Minuten), Strecke (km), Kalorien (kcal) oder ein gespeichertes Programm als Ziel.",
+      "fields": {
+        "type": {
+          "name": "Art",
+          "description": "none, time, distance, calories oder program."
+        },
+        "value": {
+          "name": "Wert",
+          "description": "Minuten, km oder kcal je nach Art."
+        },
+        "program": {
+          "name": "Programm",
+          "description": "Name oder ID bei Art program."
+        }
+      }
+    },
+    "clear_goal": {
+      "name": "Ziel löschen",
+      "description": "Entfernt das aktuelle Ziel."
+    },
+    "save_program": {
+      "name": "Programm speichern",
+      "description": "Legt ein Intervallprogramm an oder ändert es.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Name des Programms (höchstens 30 Zeichen)."
+        },
+        "steps": {
+          "name": "Stufen",
+          "description": "Liste mit minutes und power_w je Stufe."
+        },
+        "program": {
+          "name": "Programm",
+          "description": "Name oder ID, um ein bestehendes Programm zu ändern."
+        }
+      }
+    },
+    "delete_program": {
+      "name": "Programm löschen",
+      "description": "Löscht ein gespeichertes Programm.",
+      "fields": {
+        "program": {
+          "name": "Programm",
+          "description": "Name oder ID."
+        }
+      }
+    },
+    "list_programs": {
+      "name": "Programme auflisten",
+      "description": "Liefert alle gespeicherten Programme."
+    },
+    "list_users": {
+      "name": "Benutzer auflisten",
+      "description": "Liefert alle Benutzer mit Profil."
+    },
+    "set_tile_order": {
+      "name": "Kachel-Reihenfolge speichern",
+      "description": "Speichert die Reihenfolge der Kacheln in der Karte für einen Benutzer (wird von der Karte genutzt)."
+    },
+    "set_display": {
+      "name": "Darstellung speichern",
+      "description": "Speichert Stil und Layout der Karte für einen Benutzer (wird von der Karte genutzt)."
+    }
+  }
+}

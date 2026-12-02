@@ -1,0 +1,152 @@
+end_training:
+
+create_user:
+  fields:
+    name:
+      required: true
+      selector:
+        text:
+    gender:
+      selector:
+        select:
+          options: [männlich, weiblich, divers]
+    height_cm:
+      selector:
+        number: {min: 50, max: 250, unit_of_measurement: cm, mode: box}
+    weight_kg:
+      selector:
+        number: {min: 20, max: 300, step: 0.1, unit_of_measurement: kg, mode: box}
+    birth_year:
+      selector:
+        number: {min: 1900, max: 2100, mode: box}
+    ftp_w:
+      selector:
+        number: {min: 30, max: 600, unit_of_measurement: W, mode: box}
+
+update_user:
+  fields:
+    user:
+      required: true
+      selector:
+        text:
+    name:
+      selector:
+        text:
+    gender:
+      selector:
+        select:
+          options: [männlich, weiblich, divers]
+    height_cm:
+      selector:
+        number: {min: 50, max: 250, unit_of_measurement: cm, mode: box}
+    weight_kg:
+      selector:
+        number: {min: 20, max: 300, step: 0.1, unit_of_measurement: kg, mode: box}
+    birth_year:
+      selector:
+        number: {min: 1900, max: 2100, mode: box}
+    ftp_w:
+      selector:
+        number: {min: 30, max: 600, unit_of_measurement: W, mode: box}
+
+delete_user:
+  fields:
+    user:
+      required: true
+      selector:
+        text:
+
+set_active_user:
+  fields:
+    user:
+      selector:
+        text:
+
+list_trainings:
+  fields:
+    user:
+      selector:
+        text:
+    limit:
+      selector:
+        number: {min: 1, max: 500, mode: box}
+
+get_training:
+  fields:
+    id:
+      required: true
+      selector:
+        text:
+
+delete_training:
+  fields:
+    id:
+      required: true
+      selector:
+        text:
+
+set_goal:
+  fields:
+    type:
+      required: true
+      selector:
+        select:
+          options: [none, time, distance, calories, program]
+    value:
+      selector:
+        number: {min: 0, max: 100000, step: 0.1, mode: box}
+    program:
+      selector:
+        text:
+
+clear_goal:
+
+save_program:
+  fields:
+    name:
+      required: true
+      selector:
+        text:
+    steps:
+      required: true
+      selector:
+        object:
+    program:
+      selector:
+        text:
+
+delete_program:
+  fields:
+    program:
+      required: true
+      selector:
+        text:
+
+list_programs:
+
+list_users:
+
+set_tile_order:
+  fields:
+    user:
+      selector:
+        text:
+    order:
+      required: true
+      selector:
+        object:
+
+set_display:
+  fields:
+    user:
+      selector:
+        text:
+    style:
+      selector:
+        text:
+    layout:
+      selector:
+        text:
+    big_clock:
+      selector:
+        text:
