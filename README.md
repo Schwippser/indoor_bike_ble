@@ -1,71 +1,105 @@
-# Indoor Bike BLE für Home Assistant
+# HA Indoor Bike BLE
 
-Bluetooth-Integration und Karte für Crosstrainer und Indoor-Bikes (FTMS) in Home Assistant: Geschwindigkeit, Trittfrequenz, Leistung, Strecke, Kalorien, Watt pro kg, Trainingszeit, Leistungszonen, Benutzer, Ziele und Programme, gespeicherte Trainings mit Verlaufsdiagramm.
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-blue.svg)](https://www.home-assistant.io/integrations/marketplace/)
+![Version](https://img.shields.io/badge/version-0.12.7-blue)
 
-> **Vorab-Version (0.12.x).** Getestet ist bisher nur der Crosstrainer JC303/308/309/312. **Tester und Helfer gesucht**, siehe unten.
+<a href="https://www.buymeacoffee.com/tomreim0s" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
-![Cockpit-Layout](docs/cockpit.png)
+[Deutsche Version](README.de.md)
 
-## Funktionen
-- Verbindet sich per Bluetooth, mit automatischer Wiederverbindung und Countdown vor dem Start
-- Sensoren: Verbindung, Trainingsstatus, Countdown, Benutzer, Trainingszeit, Geschwindigkeit, Durchschnittsgeschwindigkeit, Strecke, Trittfrequenz, Leistung, Kalorien, Watt pro kg, Leistungszone, Ziel
-- Mehrere Benutzer (und Gast) mit Größe, Gewicht, Geburtsjahr und Leistungs-Richtwert (FTP) für die Zonen Z1–Z7
-- Ziele und Programme (bis zu 40 Stufen)
-- Trainings werden beim Beenden gespeichert (ab 30 s), Verlauf als CSV unter `/config/indoor_bike_ble/trainings/`
-- Kalorien aus Leistung × Zeit (Wirkungsgrad einstellbar, 15–35 %)
-- Karte `ha-heimtrainer-card` registriert sich selbst, kein Eintrag unter Ressourcen nötig
+A Home Assistant integration with a dashboard card for Bluetooth cross trainers and indoor bikes (FTMS): speed, cadence, power, distance, calories, watts per kg, training time, power zones, users, goals and programs, and saved trainings with a history chart.
 
-## Die Karte
-Drei Layouts (Standard, Kompakt, Cockpit) und zwei Stile (Standard, Morph-Metall), pro Benutzer wählbar. Die Instrumente lassen sich per Drag & Drop umsortieren; im Cockpit steht das erste Instrument groß in der Mitte.
+> **Pre-release (0.12.x).** Only the JC303/308/309/312 cross trainer has been tested on a real device so far. **Testers and helpers wanted**, see below.
 
-![Diagramm](docs/diagramm.png)
+![Cockpit layout](docs/cockpit.png)
 
-Das Layout passt sich der Breite an, auch auf dem Handy:
+## Features
 
-![Handy](docs/handy.png)
+- Connects over Bluetooth with automatic reconnect and a countdown before the start
+- Sensors: connection, training status, countdown, user, training time, speed, average speed, distance, cadence, power, calories, watts per kg, power zone, goal
+- Several users (and a guest) with height, weight, birth year and a power reference (FTP) for the zones Z1 to Z7
+- Goals and programs (up to 40 steps)
+- Trainings are saved when they end (from 30 s), history as CSV in `/config/indoor_bike_ble/trainings/`
+- Calories from power × time (efficiency adjustable, 15 to 35 %)
+- The card registers itself, no dashboard resource needed
+- Three layouts (Standard, Compact, Cockpit) and two styles (Standard, Morph-Metal), chosen per user
+- Gauges and tiles can be re-ordered by drag and drop
+- Visual editor, German and English
 
 ## Installation
-**Über HACS (empfohlen):**
-1. HACS → Integrationen → ⋮ → *Benutzerdefinierte Repositories*
-2. Repository-URL `https://github.com/Schwippser/indoor_bike_ble` eintragen, Kategorie *Integration*
-3. „Indoor Bike BLE“ installieren und Home Assistant neu starten
 
-**Manuell:** Den Ordner `custom_components/indoor_bike_ble` nach `/config/custom_components/` kopieren und Home Assistant neu starten.
+### MARKETPLACE (custom repository)
 
-Danach: Einstellungen → Geräte & Dienste → Integration hinzufügen → „Indoor Bike BLE“. Der Trainer muss eingeschaltet und in Bluetooth-Reichweite sein (Handy-Verbindung vorher trennen). Dein Home Assistant braucht Bluetooth (eigener Adapter oder Bluetooth-Proxy).
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Schwippser&repository=indoor_bike_ble&category=integration)
 
-Karte ins Dashboard: Karte hinzufügen → „Heimtrainer“ (`type: custom:ha-heimtrainer-card`). Nach einem Update im Browser einmal Strg+F5 drücken.
+1. MARKETPLACE → ⋮ → **Custom repositories**
+2. Repository: `https://github.com/Schwippser/indoor_bike_ble`, category **Integration**
+3. Install **HA Indoor Bike BLE**. Prereleases are only offered if "Show beta versions" is enabled for the repository.
+4. Restart Home Assistant and reload the browser (clear cache if needed).
 
-## Unterstützte Geräte
-| Profil | Geräte | Stand |
-|---|---|---|
-| JC30x | Crosstrainer JC303, JC308, JC309, JC312 | getestet |
-| Automatisch erkennen | Jedes Gerät mit FTMS (Crosstrainer oder Indoor-Bike) | ungetestet |
-| FTMS Crosstrainer / FTMS Indoor-Bike | generisch, feste Datenart | ungetestet |
-| Domyos | Domyos-EL… und Domyos-Bike… | ungetestet |
-| Domyos EL500 | eigenes Protokoll | geht nicht |
+### Manual
 
-Manche Hersteller halten sich nicht strikt an FTMS. Eigene Profile lassen sich in `/config/indoor_bike_ble/manufacturers.json` ergänzen (gleiche `id` überschreibt ein eingebautes Profil).
+1. Copy the folder `custom_components/indoor_bike_ble` to `/config/custom_components/`
+2. Restart Home Assistant
 
-## Tester gesucht
-Du hast einen Crosstrainer oder ein Indoor-Bike mit Bluetooth? Bitte melde per [Issue](https://github.com/Schwippser/indoor_bike_ble/issues):
-1. Bluetooth-Name des Geräts (so wie er in Home Assistant erscheint)
-2. Hersteller und Modell
-3. Ob es sich verbindet und ob die Werte stimmen (Protokolleintrag anhängen, falls es nicht klappt)
+### Setup
 
-## Helfer gesucht
-- Bluetooth-Namen und Datenpakete weiterer Geräte mitschneiden (z. B. mit nRF Connect)
-- Hersteller-Profile schreiben und am Gerät prüfen
-- Neue Gerätearten (Laufband, Rudergerät)
-- README, Übersetzungen, Screenshots
+Settings → Devices & services → Add integration → **Indoor Bike BLE**. The trainer must be switched on and in Bluetooth range (disconnect it from your phone first). Your Home Assistant needs Bluetooth (own adapter or Bluetooth proxy).
 
-## Hinweise
-- Der Knopf ⟳ in der Karte lädt die Integration neu. Home Assistant erlaubt das nur Administratoren; ein Neuladen beendet auch ein laufendes Training.
-- Zonen-Anzeige und das Pulsieren der Leistungs-Anzeige brauchen einen FTP-Wert im Benutzerprofil.
-- Der JC30x liefert keinen Widerstand und keine Handpuls-Werte.
-- **Bekannt:** Die Benutzerrechte (wer Benutzer, Trainings oder Programme löschen darf) werden noch nicht durchgesetzt; jeder Benutzer mit Zugriff auf die Karte kann sie nutzen.
+## Usage
 
-## Entwicklung
-`python3 tests/test_parser.py` prüft die Datenpakete der Geräte.
+Add the card to a dashboard:
 
-Lizenz: MIT
+```yaml
+type: custom:ha-heimtrainer-card
+```
+
+Press Ctrl+F5 in the browser after an update. The menu ☰ next to the user name opens trainings, users and the display settings (style, layout, large clock).
+
+![Chart](docs/diagramm.png)
+
+The layout adapts to the width, also on a phone:
+
+![Phone](docs/handy.png)
+
+## Supported devices
+
+| Profile | Devices | Status |
+| --- | --- | --- |
+| JC30x | Cross trainer JC303, JC308, JC309, JC312 | tested |
+| Detect automatically | Any device with FTMS (cross trainer or indoor bike) | untested |
+| FTMS cross trainer / FTMS indoor bike | generic, fixed data type | untested |
+| Domyos | Domyos-EL… and Domyos-Bike… | untested |
+| Domyos EL500 | own protocol | does not work |
+
+Some manufacturers do not follow FTMS strictly. Own profiles can be added in `/config/indoor_bike_ble/manufacturers.json` (the same `id` overrides a built-in profile).
+
+## Testers wanted
+
+Do you own a Bluetooth cross trainer or indoor bike? Please report in an [issue](https://github.com/Schwippser/indoor_bike_ble/issues):
+
+1. The Bluetooth name of the device (as shown in Home Assistant)
+2. Manufacturer and model
+3. Whether it connects and whether the values are plausible (attach the log entry if it does not work)
+
+## Helpers wanted
+
+- Record Bluetooth names and data packets of further devices (for example with nRF Connect)
+- Write and check manufacturer profiles
+- New device types (treadmill, rowing machine)
+- README, translations, screenshots
+
+## Known limitations
+
+- The reload button ⟳ in the card reloads the integration. Home Assistant only allows this for administrators, and reloading ends a running training.
+- The zone display and the pulsing power gauge need an FTP value in the user profile.
+- The JC30x sends no resistance and no heart rate.
+- User rights are not enforced yet: every user who can use the card can create or delete users, trainings and programs.
+
+## Development
+
+`python3 tests/test_parser.py` checks the data packets of the devices.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
